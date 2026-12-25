@@ -1,0 +1,17 @@
+name: Android build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o AS-Decorator.zip
+      - uses: geode-sdk/build-geode-mod@main
+        id: build
+        with:
+          path: AS-Decorator
+          target: Android64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AS-Decorator
+          path: ${{ steps.build.outputs.build-output }}
